@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sabor da Casa - Painel do Dono</title>
+    <link rel="stylesheet" href="admin-styles.css">
+    <link rel="stylesheet" href="loading-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal active">
+        <div class="modal-content">
+            <div class="login-form">
+                <div class="login-header">
+                    <div class="logo-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h2>Painel do Dono</h2>
+                    <p>Gerencie o cardápio do seu restaurante</p>
+                </div>
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="username">Usuário</label>
+                        <input type="text" id="username" name="username" required placeholder="Digite: dono">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Senha</label>
+                        <input type="password" id="password" name="password" required placeholder="Digite: sabor123">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Entrar no Painel
+                    </button>
+                </form>
+                <div class="login-info">
+                    <p><strong>Usuário:</strong> dono</p>
+                    <p><strong>Senha:</strong> sabor123</p>
+                    <p style="margin-top: 1rem; color: #059669; font-weight: 500;">
+                        <i class="fas fa-cloud"></i> Conectado ao Firebase
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="admin-header" id="adminHeader" style="display: none;">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h1>Sabor da Casa - Painel do Dono</h1>
+                </div>
+                <div class="header-actions">
+                    <a href="index.html" class="btn btn-outline" target="_blank">
+                        <i class="fas fa-external-link-alt"></i>
+                        Ver Site
+                    </a>
+                    <button class="btn btn-danger" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Sair
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent" style="display: none;">
+        <div class="container">
+            <!-- Navigation Tabs -->
+            <div class="admin-tabs">
+                <button class="tab-btn active" onclick="switchTab('products')">
+                    <i class="fas fa-utensils"></i>
+                    Gerenciar Cardápio
+                </button>
+                <button class="tab-btn" onclick="switchTab('orders')">
+                    <i class="fas fa-clipboard-list"></i>
+                    Pedidos Recebidos
+                    <span class="orders-count" id="ordersCount">0</span>
+                </button>
+            </div>
+
+            <!-- Products Tab -->
+            <div id="productsTab" class="tab-content active">
+                <!-- Dashboard Stats -->
+                <section class="dashboard-stats">
+                    <h2>Resumo do Cardápio</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-utensils"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalProducts">0</h3>
+                                <p>Total de Pratos</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="activeProducts">0</h3>
+                                <p>Pratos Ativos</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-dollar-sign"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="avgPrice">R$ 0,00</h3>
+                                <p>Preço Médio</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Products Management -->
+                <section class="products-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-list"></i> Gerenciar Cardápio</h2>
+                        <button class="btn btn-primary" onclick="openAddModal()">
+                            <i class="fas fa-plus"></i>
+                            Adicionar Novo Prato
+                        </button>
+                    </div>
+
+                    <!-- Products Grid -->
+                    <div class="products-grid" id="productsGrid">
+                        <!-- Products will be loaded here from Firebase -->
+                    </div>
+                </section>
+            </div>
+
+            <!-- Orders Tab -->
+            <div id="ordersTab" class="tab-content">
+                <section class="orders-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-clipboard-list"></i> Pedidos Recebidos</h2>
+                        <div class="orders-filters">
+                            <button class="btn btn-outline" onclick="filterOrders('all')">Todos</button>
+                            <button class="btn btn-outline" onclick="filterOrders('pending')">Pendentes</button>
+                            <button class="btn btn-outline" onclick="filterOrders('delivered')">Entregues</button>
+                        </div>
+                    </div>
+
+                    <!-- Orders List -->
+                    <div class="orders-list" id="ordersList">
+                        <!-- Orders will be loaded here -->
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Add/Edit Product Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Adicionar Novo Prato</h3>
+                <button class="close-btn" onclick="closeProductModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="productForm" onsubmit="handleProductSubmit(event)">
+                <input type="hidden" id="productId">
+                <div class="form-group">
+                    <label for="productName">Nome do Prato *</label>
+                    <input type="text" id="productName" name="name" required placeholder="Ex: Feijoada Completa">
+                </div>
+                <div class="form-group">
+                    <label for="productDescription">Descrição *</label>
+                    <textarea id="productDescription" name="description" rows="3" required placeholder="Descreva os ingredientes e características do prato"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="productPrice">Preço (R$) *</label>
+                        <input type="number" id="productPrice" name="price" step="0.01" min="0" required placeholder="0,00">
+                    </div>
+                    <div class="form-group">
+                        <label for="productStatus">Status *</label>
+                        <select id="productStatus" name="status" required>
+                            <option value="active">Ativo (Aparece no site)</option>
+                            <option value="inactive">Inativo (Não aparece)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+<label for="productImage">Imagem do Prato *</label>
+<input type="file" id="productImage" name="image" accept="image/*" required>
+<small>Escolha uma imagem do seu computador</small>
+
+                </div>
+                <div class="image-preview" id="imagePreview">
+                    <!-- Image preview will appear here -->
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeProductModal()">
+                        <i class="fas fa-times"></i>
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i>
+                        Salvar Prato
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="deleteModal" class="modal">
+        <div class="modal-content small">
+            <div class="modal-header">
+                <h3><i class="fas fa-exclamation-triangle"></i> Confirmar Exclusão</h3>
+            </div>
+            <div class="modal-body">
+                <p>Tem certeza que deseja excluir este prato do cardápio?</p>
+                <div class="delete-product-info">
+                    <strong id="deleteProductName"></strong>
+                    <p>Esta ação não pode ser desfeita!</p>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary" onclick="closeDeleteModal()">
+                    <i class="fas fa-times"></i>
+                    Cancelar
+                </button>
+                <button type="button" class="btn btn-danger" onclick="confirmDelete()">
+                    <i class="fas fa-trash"></i>
+                    Sim, Excluir
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Details Modal -->
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-receipt"></i> Detalhes do Pedido</h3>
+                <button class="close-btn" onclick="closeOrderModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="orderDetails">
+                <!-- Order details will be loaded here -->
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary" onclick="closeOrderModal()">
+                    <i class="fas fa-times"></i>
+                    Fechar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Variáveis globais
+        let currentProductId = null
+        let currentOrderId = null
+        let isLoggedIn = false
+        let products = []
+        let orders = []
+        let unsubscribe = null
+        let currentTab = 'products'
+        let currentOrderFilter = 'all'
+
+        // Função de login
+        function handleLogin(e) {
+            e.preventDefault()
+            console.log("Tentando fazer login...")
+
+            const username = document.getElementById("username").value
+            const password = document.getElementById("password").value
+
+            console.log("Usuário:", username, "Senha:", password)
+
+            // Verificar credenciais
+            if (username === "dono" && password === "sabor123") {
+                console.log("Login bem-sucedido!")
+                
+                isLoggedIn = true
+                localStorage.setItem("donoLoggedIn", "true")
+                
+                showAdminPanel()
+                showMessage("Login realizado com sucesso!", "success")
+                
+                // Carregar dados
+                loadProducts()
+                loadOrders()
+            } else {
+                console.log("Credenciais incorretas!")
+                showMessage("Usuário ou senha incorretos!", "error")
+            }
+        }
+
+        // Mostrar painel admin
+        function showAdminPanel() {
+            document.getElementById("loginModal").classList.remove("active")
+            document.getElementById("adminHeader").style.display = "block"
+            document.getElementById("mainContent").style.display = "block"
+        }
+
+        // Logout
+        function logout() {
+            isLoggedIn = false
+            localStorage.removeItem("donoLoggedIn")
+            
+            document.getElementById("loginModal").classList.add("active")
+            document.getElementById("adminHeader").style.display = "none"
+            document.getElementById("mainContent").style.display = "none"
+            
+            showMessage("Logout realizado com sucesso!", "success")
+        }
+
+        // Switch tabs
+        function switchTab(tabName) {
+            currentTab = tabName
+            
+            // Update tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'))
+            document.querySelector(`[onclick="switchTab('${tabName}')"]`).classList.add('active')
+            
+            // Update tab content
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'))
+            document.getElementById(`${tabName}Tab`).classList.add('active')
+            
+            if (tabName === 'orders') {
+                loadOrders()
+            }
+        }
+
+        // Carregar pedidos
+        function loadOrders() {
+            const savedOrders = localStorage.getItem('restaurantOrders')
+            if (savedOrders) {
+                orders = JSON.parse(savedOrders)
+            } else {
+                orders = []
+            }
+            renderOrders()
+            updateOrdersCount()
+        }
+
+        // Atualizar contador de pedidos
+        function updateOrdersCount() {
+            const pendingOrders = orders.filter(order => order.status === 'pending')
+            document.getElementById('ordersCount').textContent = pendingOrders.length
+        }
+
+        // Filtrar pedidos
+        function filterOrders(status) {
+            currentOrderFilter = status
+            renderOrders()
+            
+            // Update filter buttons
+            document.querySelectorAll('.orders-filters .btn').forEach(btn => btn.classList.remove('active'))
+            event.target.classList.add('active')
+        }
+
+        // Renderizar pedidos
+        function renderOrders() {
+            const ordersList = document.getElementById('ordersList')
+            if (!ordersList) return
+
+            let filteredOrders = orders
+            if (currentOrderFilter !== 'all') {
+                filteredOrders = orders.filter(order => order.status === currentOrderFilter)
+            }
+
+            if (filteredOrders.length === 0) {
+                ordersList.innerHTML = `
+                    <div class="orders-empty">
+                        <i class="fas fa-clipboard-list"></i>
+                        <h3>Nenhum pedido encontrado</h3>
+                        <p>${currentOrderFilter === 'all' ? 'Ainda não há pedidos' : `Nenhum pedido ${currentOrderFilter === 'pending' ? 'pendente' : 'entregue'}`}</p>
+                    </div>
+                `
+                return
+            }
+
+            ordersList.innerHTML = filteredOrders.map(order => `
+                <div class="order-card ${order.status}">
+                    <div class="order-header">
+                        <div class="order-info">
+                            <h3>${order.customer.name}</h3>
+                            <p class="order-date">${formatDate(order.createdAt)}</p>
+                        </div>
+                        <div class="order-status">
+                            <span class="status-badge ${order.status}">
+                                ${order.status === 'pending' ? 'Pendente' : 'Entregue'}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="order-content">
+                        <div class="customer-info">
+                            <p><i class="fas fa-phone"></i> ${order.customer.whatsapp}</p>
+                            <p><i class="fas fa-map-marker-alt"></i> ${order.customer.address}</p>
+                        </div>
+                        <div class="order-items">
+                            <h4>Itens do Pedido:</h4>
+                            ${order.items.map(item => `
+                                <div class="order-item">
+                                    <span>${item.quantity}x ${item.name}</span>
+                                    <span>R$ ${(item.price * item.quantity).toFixed(2).replace('.', ',')}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div class="order-total">
+                            <strong>Total: R$ ${order.total.toFixed(2).replace('.', ',')}</strong>
+                        </div>
+                    </div>
+                    <div class="order-actions">
+                        <button class="btn btn-outline btn-small" onclick="viewOrderDetails('${order.id}')">
+                            <i class="fas fa-eye"></i>
+                            Ver Detalhes
+                        </button>
+                        ${order.status === 'pending' ? `
+                            <button class="btn btn-success btn-small" onclick="markAsDelivered('${order.id}')">
+                                <i class="fas fa-check"></i>
+                                Marcar como Entregue
+                            </button>
+                        ` : ''}
+                        <button class="btn btn-danger btn-small" onclick="deleteOrder('${order.id}')">
+                            <i class="fas fa-trash"></i>
+                            Excluir
+                        </button>
+                    </div>
+                </div>
+            `).join('')
+        }
+
+        // Ver detalhes do pedido
+        function viewOrderDetails(orderId) {
+            const order = orders.find(o => o.id === orderId)
+            if (!order) return
+
+            const orderDetails = document.getElementById('orderDetails')
+            orderDetails.innerHTML = `
+                <div class="order-detail-section">
+                    <h4><i class="fas fa-user"></i> Dados do Cliente</h4>
+                    <p><strong>Nome:</strong> ${order.customer.name}</p>
+                    <p><strong>WhatsApp:</strong> ${order.customer.whatsapp}</p>
+                    <p><strong>Endereço:</strong> ${order.customer.address}</p>
+                </div>
+                
+                <div class="order-detail-section">
+                    <h4><i class="fas fa-shopping-cart"></i> Itens do Pedido</h4>
+                    ${order.items.map(item => `
+                        <div class="order-detail-item">
+                            <img src="${item.image}" alt="${item.name}" onerror="this.src='https://via.placeholder.com/60x60'">
+                            <div class="item-info">
+                                <h5>${item.name}</h5>
+                                <p>Quantidade: ${item.quantity}</p>
+                                <p>Preço unitário: R$ ${item.price.toFixed(2).replace('.', ',')}</p>
+                                <p><strong>Subtotal: R$ ${(item.price * item.quantity).toFixed(2).replace('.', ',')}</strong></p>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+                
+                <div class="order-detail-section">
+                    <h4><i class="fas fa-receipt"></i> Resumo</h4>
+                    <p><strong>Data do Pedido:</strong> ${formatDate(order.createdAt)}</p>
+                    <p><strong>Status:</strong> ${order.status === 'pending' ? 'Pendente' : 'Entregue'}</p>
+                    <p class="order-total"><strong>Total: R$ ${order.total.toFixed(2).replace('.', ',')}</strong></p>
+                </div>
+            `
+
+            document.getElementById('orderModal').classList.add('active')
+        }
+
+        // Fechar modal de pedido
+        function closeOrderModal() {
+            document.getElementById('orderModal').classList.remove('active')
+        }
+
+        // Marcar como entregue
+        function markAsDelivered(orderId) {
+            const orderIndex = orders.findIndex(o => o.id === orderId)
+            if (orderIndex !== -1) {
+                orders[orderIndex].status = 'delivered'
+                orders[orderIndex].deliveredAt = new Date().toISOString()
+                
+                localStorage.setItem('restaurantOrders', JSON.stringify(orders))
+                renderOrders()
+                updateOrdersCount()
+                showMessage('Pedido marcado como entregue!', 'success')
+            }
+        }
+
+        // Excluir pedido
+        function deleteOrder(orderId) {
+            if (confirm('Tem certeza que deseja excluir este pedido?')) {
+                orders = orders.filter(o => o.id !== orderId)
+                localStorage.setItem('restaurantOrders', JSON.stringify(orders))
+                renderOrders()
+                updateOrdersCount()
+                showMessage('Pedido excluído com sucesso!', 'success')
+            }
+        }
+
+        // Abrir modal de adicionar
+        function openAddModal() {
+            if (!isLoggedIn) return
+
+            document.getElementById("modalTitle").textContent = "Adicionar Novo Prato"
+            document.getElementById("productForm").reset()
+            document.getElementById("productId").value = ""
+            document.getElementById("imagePreview").innerHTML = ""
+            document.getElementById("productModal").classList.add("active")
+        }
+
+        // Editar produto
+        function editProduct(id) {
+            if (!isLoggedIn) return
+
+            const product = products.find((p) => p.id === id)
+            if (!product) return
+
+            document.getElementById("modalTitle").textContent = "Editar Prato"
+            document.getElementById("productId").value = product.id
+            document.getElementById("productName").value = product.name
+            document.getElementById("productDescription").value = product.description
+            document.getElementById("productPrice").value = product.price
+            document.getElementById("productImage").value = product.image
+            document.getElementById("productStatus").value = product.status
+
+            // Mostrar preview da imagem
+            const preview = document.getElementById("imagePreview")
+            preview.innerHTML = `<img src="${product.image}" alt="Preview">`
+
+            document.getElementById("productModal").classList.add("active")
+        }
+
+        // Excluir produto
+        function deleteProduct(id) {
+            if (!isLoggedIn) return
+
+            const product = products.find((p) => p.id === id)
+            if (!product) return
+
+            currentProductId = id
+            document.getElementById("deleteProductName").textContent = product.name
+            document.getElementById("deleteModal").classList.add("active")
+        }
+
+        // Confirmar exclusão
+        function confirmDelete() {
+            if (!currentProductId) return
+
+            // Remover do array
+            products = products.filter(p => p.id !== currentProductId)
+            
+            // Salvar no localStorage
+            localStorage.setItem("restaurantProducts", JSON.stringify(products))
+            localStorage.setItem("productsUpdated", Date.now().toString())
+            
+            // Atualizar interface
+            renderProducts()
+            updateStats()
+            
+            closeDeleteModal()
+            showMessage("Prato excluído com sucesso!", "success")
+            
+            currentProductId = null
+        }
+
+        // Lidar com envio do formulário
+        function handleProductSubmit(e) {
+            e.preventDefault()
+
+            if (!isLoggedIn) return
+
+            const formData = new FormData(e.target)
+            const productData = {
+                id: document.getElementById("productId").value || Date.now().toString(),
+                name: formData.get("name"),
+                description: formData.get("description"),
+                price: parseFloat(formData.get("price")),
+                image: formData.get("image"),
+                status: formData.get("status"),
+                createdAt: new Date().toISOString(),
+                updatedAt: new Date().toISOString()
+            }
+
+            const productId = document.getElementById("productId").value
+
+            if (productId) {
+                // Atualizar produto existente
+                const index = products.findIndex(p => p.id === productId)
+                if (index !== -1) {
+                    products[index] = { ...products[index], ...productData, id: productId }
+                    showMessage("Prato atualizado com sucesso!", "success")
+                }
+            } else {
+                // Adicionar novo produto
+                products.unshift(productData)
+                showMessage("Novo prato adicionado com sucesso!", "success")
+            }
+
+            // Salvar no localStorage
+            localStorage.setItem("restaurantProducts", JSON.stringify(products))
+            localStorage.setItem("productsUpdated", Date.now().toString())
+
+            // Atualizar interface
+            renderProducts()
+            updateStats()
+            closeProductModal()
+        }
+
+        // Fechar modais
+        function closeProductModal() {
+            document.getElementById("productModal").classList.remove("active")
+        }
+
+        function closeDeleteModal() {
+            document.getElementById("deleteModal").classList.remove("active")
+            currentProductId = null
+        }
+
+        // Preview de imagem
+function previewImage(e) {
+    const file = e.target.files[0]  // Pega o arquivo selecionado
+    const preview = document.getElementById("imagePreview")
+
+    if (file) {
+        const reader = new FileReader()
+        reader.onload = (event) => {
+            preview.innerHTML = `<img src="${event.target.result}" alt="Preview">`
+        }
+        reader.readAsDataURL(file)  // Lê o arquivo como URL de dados
+    } else {
+        preview.innerHTML = ""
+    }
+}
+
+
+        // Carregar produtos
+        function loadProducts() {
+            const savedProducts = localStorage.getItem("restaurantProducts")
+            if (savedProducts) {
+                products = JSON.parse(savedProducts)
+            } else {
+                products = []
+            }
+            renderProducts()
+            updateStats()
+        }
+
+        // Renderizar produtos
+        function renderProducts() {
+            const productsGrid = document.getElementById("productsGrid")
+            productsGrid.innerHTML = ""
+
+            if (products.length === 0) {
+                productsGrid.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-utensils"></i>
+                        <h3>Nenhum prato cadastrado</h3>
+                        <p>Clique em "Adicionar Novo Prato" para começar</p>
+                    </div>
+                `
+                return
+            }
+
+            products.forEach((product) => {
+                const productCard = createProductCard(product)
+                productsGrid.appendChild(productCard)
+            })
+        }
+
+        // Criar card do produto
+        function createProductCard(product) {
+            const card = document.createElement("div")
+            card.className = "product-card"
+            card.innerHTML = `
+                <div class="product-image">
+                    <img src="${product.image}" alt="${product.name}" 
+                         onerror="this.src='https://via.placeholder.com/300x200?text=Imagem+Indisponível'">
+                    <span class="product-status ${product.status === "active" ? "status-active" : "status-inactive"}">
+                        ${product.status === "active" ? "Ativo" : "Inativo"}
+                    </span>
+                </div>
+                <div class="product-content">
+                    <h3 class="product-name">${product.name}</h3>
+                    <p class="product-description">${product.description}</p>
+                    <div class="product-price">R$ ${product.price.toFixed(2).replace(".", ",")}</div>
+                    <div class="product-meta">
+                        <small>Criado: ${formatDate(product.createdAt)}</small>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn btn-primary btn-small" onclick="editProduct('${product.id}')">
+                            <i class="fas fa-edit"></i>
+                            Editar
+                        </button>
+                        <button class="btn btn-danger btn-small" onclick="deleteProduct('${product.id}')">
+                            <i class="fas fa-trash"></i>
+                            Excluir
+                        </button>
+                    </div>
+                </div>
+            `
+            return card
+        }
+
+        // Atualizar estatísticas
+        function updateStats() {
+            const activeProducts = products.filter(p => p.status === "active")
+            const avgPrice = products.length > 0 ? products.reduce((sum, p) => sum + p.price, 0) / products.length : 0
+
+            document.getElementById("totalProducts").textContent = products.length
+            document.getElementById("activeProducts").textContent = activeProducts.length
+            document.getElementById("avgPrice").textContent = `R$ ${avgPrice.toFixed(2).replace(".", ",")}`
+        }
+
+        // Formatar data
+        function formatDate(dateString) {
+            const date = new Date(dateString)
+            return date.toLocaleDateString("pt-BR", {
+                day: "2-digit",
+                month: "2-digit",
+                year: "numeric",
+                hour: "2-digit",
+                minute: "2-digit",
+            })
+        }
+
+        // Mostrar mensagem
+        function showMessage(message, type) {
+            // Remover mensagens existentes
+            const existingMessages = document.querySelectorAll(".message")
+            existingMessages.forEach((msg) => msg.remove())
+
+            // Criar nova mensagem
+            const messageDiv = document.createElement("div")
+            messageDiv.className = `message ${type}`
+            messageDiv.innerHTML = `
+                <i class="fas fa-${type === "success" ? "check-circle" : "exclamation-circle"}"></i>
+                ${message}
+            `
+
+            // Inserir no topo do conteúdo principal
+            const mainContent = document.querySelector(".main-content .container")
+            if (mainContent) {
+                mainContent.insertBefore(messageDiv, mainContent.firstChild)
+            } else {
+                // Se não houver main content, inserir no body
+                document.body.insertBefore(messageDiv, document.body.firstChild)
+            }
+
+            // Remover automaticamente após 4 segundos
+            setTimeout(() => {
+                messageDiv.remove()
+            }, 4000)
+        }
+
+        // Verificar login ao carregar
+        function checkLogin() {
+            const loginStatus = localStorage.getItem("donoLoggedIn")
+            if (loginStatus === "true") {
+                isLoggedIn = true
+                showAdminPanel()
+                loadProducts()
+                loadOrders()
+            }
+        }
+
+        // Inicialização
+        document.addEventListener("DOMContentLoaded", () => {
+            console.log("Admin page loaded!")
+            checkLogin()
+
+            // Fechar modal clicando fora
+            document.querySelectorAll(".modal").forEach((modal) => {
+                modal.addEventListener("click", (e) => {
+                    if (e.target === modal) {
+                        modal.classList.remove("active")
+                    }
+                })
+            })
+        })
+    </script>
+
+    <!-- Firebase Scripts (carregados depois) -->
+    <script src="firebase-config.js" type="module"></script>
+    <script src="admin-script-firebase.js" type="module"></script>
+</body>
+</html>

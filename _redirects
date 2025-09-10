@@ -1,0 +1,14 @@
+# Redirects para o site Sabor da Casa
+
+# Redirect do admin para o arquivo correto
+/admin    /admin.html    200
+/painel   /admin.html    200
+/gerenciar /admin.html   200
+
+# Redirect para páginas principais
+/cardapio  /index.html#cardapio    302
+/sobre     /index.html#sobre       302
+/contato   /index.html#contato     302
+
+# SPA fallback - importante para sites de página única
+/*    /index.html   200

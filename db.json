@@ -1,0 +1,43 @@
+{
+  "products": [
+    {
+      "id": 4,
+      "name": "Bife à Parmegiana",
+      "description": "Bife empanado com molho de tomate, queijo e batata frita",
+      "price": 29.9,
+      "image": "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=300&h=200&fit=crop",
+      "status": "active",
+      "createdAt": "2024-01-15T10:45:00Z",
+      "updatedAt": "2024-01-15T10:45:00Z"
+    },
+    {
+      "name": "carne",
+      "description": "carne",
+      "price": 11,
+      "image": "https://www.lancerural.com.br/wp-content/uploads/2020/08/carne-1.jpg",
+      "status": "active",
+      "createdAt": "2025-07-04T22:18:28.259Z",
+      "updatedAt": "2025-07-04T22:18:28.259Z",
+      "id": 5
+    },
+    {
+      "name": "meu teste",
+      "description": "teste da comida",
+      "price": 22,
+      "image": "https://www.lancerural.com.br/wp-content/uploads/2020/08/carne-1.jpg",
+      "status": "active",
+      "createdAt": "2025-07-05T00:23:38.943Z",
+      "updatedAt": "2025-07-05T00:23:38.943Z",
+      "id": 6
+    }
+  ],
+  "users": [
+    {
+      "id": 1,
+      "username": "dono",
+      "password": "sabor123",
+      "role": "admin",
+      "name": "Proprietário do Restaurante"
+    }
+  ]
+}

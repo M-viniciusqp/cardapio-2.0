@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sabor da Casa - Restaurante Tradicional</title>
+    <meta name="description" content="Restaurante Sabor da Casa - Comida caseira tradicional com sabor único. Venha experimentar nossos pratos especiais preparados com carinho e ingredientes frescos.">
+    <meta name="keywords" content="restaurante, comida caseira, sabor da casa, pratos tradicionais, culinária brasileira">
+    <meta name="author" content="Sabor da Casa">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sabordacasa.netlify.app/">
+    <meta property="og:title" content="Sabor da Casa - Restaurante Tradicional">
+    <meta property="og:description" content="Experimente o verdadeiro sabor da comida caseira em um ambiente acolhedor e familiar">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&h=630&fit=crop">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://sabordacasa.netlify.app/">
+    <meta property="twitter:title" content="Sabor da Casa - Restaurante Tradicional">
+    <meta property="twitter:description" content="Experimente o verdadeiro sabor da comida caseira em um ambiente acolhedor e familiar">
+    <meta property="twitter:image" content="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&h=630&fit=crop">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="loading-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Restaurant",
+      "name": "Sabor da Casa",
+      "description": "Restaurante de comida caseira tradicional",
+      "url": "https://sabordacasa.netlify.app",
+      "telephone": "(11) 1234-5678",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Rua das Flores, 123",
+        "addressLocality": "São Paulo",
+        "addressRegion": "SP",
+        "postalCode": "01234-567",
+        "addressCountry": "BR"
+      },
+      "openingHours": [
+        "Mo-Fr 11:00-22:00",
+        "Sa-Su 11:00-23:00"
+      ],
+      "servesCuisine": "Brasileira",
+      "priceRange": "$$"
+    }
+    </script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h1>Sabor da Casa</h1>
+                </div>
+                <nav class="nav" id="nav">
+                    <ul class="nav-list">
+                        <li><a href="#inicio" class="nav-link" onclick="scrollToSection('inicio')">Início</a></li>
+                        <li><a href="#cardapio" class="nav-link" onclick="scrollToSection('cardapio')">Cardápio</a></li>
+                        <li><a href="#sobre" class="nav-link" onclick="scrollToSection('sobre')">Sobre</a></li>
+                        <li><a href="#contato" class="nav-link" onclick="scrollToSection('contato')">Contato</a></li>
+                        </a></li>
+                    </ul>
+                </nav>
+                <!-- Cart Button -->
+                <div class="cart-wrapper">
+                    <button class="cart-btn" onclick="toggleCart()" id="cartBtn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-cart"></i> Seu Pedido</h3>
+            <button class="close-cart" onclick="toggleCart()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-content" id="cartContent">
+            <div class="cart-empty">
+                <i class="fas fa-shopping-cart"></i>
+                <p>Seu carrinho está vazio</p>
+                <small>Adicione alguns pratos deliciosos!</small>
+            </div>
+        </div>
+        <div class="cart-footer" id="cartFooter" style="display: none;">
+            <div class="cart-total">
+                <strong>Total: R$ <span id="cartTotal">0,00</span></strong>
+            </div>
+            <button class="btn btn-primary btn-full" onclick="openCheckout()">
+                <i class="fas fa-check"></i>
+                Fazer Pedido
+            </button>
+        </div>
+    </div>
+
+    <!-- Cart Overlay -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h2 class="hero-title">Sabor da Casa</h2>
+            <p class="hero-subtitle">Experimente o verdadeiro sabor da comida caseira em um ambiente acolhedor e familiar</p>
+            <button class="btn btn-primary" onclick="scrollToSection('cardapio')">Ver Cardápio</button>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="cardapio" class="menu-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Cardápio do Dia</h2>
+                <p class="section-subtitle">Pratos especiais preparados com carinho e ingredientes frescos</p>
+            </div>
+            <div class="menu-grid" id="menuGrid">
+                <!-- Products will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="sobre" class="about-section">
+        <div class="container">
+            <div class="about-content">
+                <h2 class="section-title">Sobre Nós</h2>
+                <div class="about-grid">
+                    <div class="about-image">
+                        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=500&h=400&fit=crop" alt="Interior do restaurante Sabor da Casa">
+                    </div>
+                    <div class="about-text">
+                        <p>Há mais de 20 anos, o <strong>Sabor da Casa</strong> tem sido o lar da verdadeira comida caseira. Fundado pela família Silva, nosso restaurante nasceu do sonho de compartilhar receitas tradicionais que passaram de geração em geração.</p>
+                        <p>Cada prato é preparado com ingredientes frescos e selecionados, mantendo o sabor autêntico da cozinha brasileira. Nossa missão é fazer você se sentir em casa, oferecendo não apenas uma refeição, mas uma experiência gastronômica única e acolhedora.</p>
+                        <p class="about-quote">"Onde cada refeição é feita com amor e tradição"</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">O que nossos clientes dizem</h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"A melhor feijoada da cidade! O ambiente é super acolhedor e o atendimento é excepcional. Sempre volto com a família."</p>
+                    <p class="testimonial-author">- Maria Santos</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Comida caseira de verdade! Cada prato tem o sabor da infância. O Sabor da Casa é meu restaurante favorito."</p>
+                    <p class="testimonial-author">- João Oliveira</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Preços justos, porções generosas e sabor incrível. Recomendo para quem busca uma experiência gastronômica autêntica."</p>
+                    <p class="testimonial-author">- Ana Costa</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contato" class="contact-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Entre em Contato</h2>
+                <p class="section-subtitle">Estamos aqui para atendê-lo da melhor forma</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Endereço</h3>
+                            <p>Rua das Flores, 123<br>Centro - São Paulo, SP<br>CEP: 01234-567</p>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Horário de Funcionamento</h3>
+                            <p>Segunda a Sexta: 11h às 22h<br>Sábado e Domingo: 11h às 23h</p>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Telefone</h3>
+                            <p>(11) 1234-5678<br>WhatsApp: (11) 98765-4321</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form-wrapper">
+                    <div class="contact-form-card">
+                        <h3>Envie uma Mensagem</h3>
+                        <p>Tem alguma dúvida ou sugestão? Entre em contato conosco!</p>
+                        <form class="contact-form" id="contactForm" onsubmit="handleContactSubmit(event)" netlify>
+                            <input type="hidden" name="form-name" value="contact">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="nome">Nome</label>
+                                    <input type="text" id="nome" name="nome" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">Email</label>
+                                    <input type="email" id="email" name="email" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="mensagem">Mensagem</label>
+                                <textarea id="mensagem" name="mensagem" rows="5" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-full">Enviar Mensagem</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-clipboard-list"></i> Finalizar Pedido</h3>
+                <button class="close-btn" onclick="closeCheckout()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="checkoutForm" onsubmit="handleCheckoutSubmit(event)">
+                <div class="modal-body">
+                    <div class="checkout-summary">
+                        <h4>Resumo do Pedido</h4>
+                        <div id="checkoutItems"></div>
+                        <div class="checkout-total">
+                            <strong>Total: R$ <span id="checkoutTotal">0,00</span></strong>
+                        </div>
+                    </div>
+                    
+                    <div class="checkout-form">
+                        <h4>Seus Dados</h4>
+                        <div class="form-group">
+                            <label for="customerName">Nome Completo *</label>
+                            <input type="text" id="customerName" name="customerName" required placeholder="Digite seu nome completo">
+                        </div>
+                        <div class="form-group">
+                            <label for="customerWhatsapp">WhatsApp *</label>
+                            <input type="tel" id="customerWhatsapp" name="customerWhatsapp" required placeholder="(11) 99999-9999">
+                        </div>
+                        <div class="form-group">
+                            <label for="customerAddress">Endereço Completo *</label>
+                            <textarea id="customerAddress" name="customerAddress" rows="3" required placeholder="Rua, número, bairro, cidade - CEP"></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeCheckout()">
+                        <i class="fas fa-times"></i>
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-check"></i>
+                        Finalizar Pedido
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <div class="logo-icon">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <h3>Sabor da Casa</h3>
+                    </div>
+                    <p>Onde cada refeição é feita com amor e tradição desde 2003.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Links Rápidos</h4>
+                    <ul class="footer-links">
+                        <li><a href="#inicio" onclick="scrollToSection('inicio')">Início</a></li>
+                        <li><a href="#cardapio" onclick="scrollToSection('cardapio')">Cardápio</a></li>
+                        <li><a href="#sobre" onclick="scrollToSection('sobre')">Sobre</a></li>
+                        <li><a href="#contato" onclick="scrollToSection('contato')">Contato</a></li>
+                        <li><a href="admin.html">Painel Admin</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Redes Sociais</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Sabor da Casa. Todos os direitos reservados.</p>
+                <p>CNPJ: 12.345.678/0001-90 | <a href="#" onclick="alert('Em desenvolvimento')">Política de Privacidade</a> | <a href="#" onclick="alert('Em desenvolvimento')">Termos de Uso</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Variáveis globais
+        let products = []
+        let cart = []
+        let unsubscribe = null
+
+        // Função para rolar para seção
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId)
+            if (element) {
+                element.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start",
+                })
+            }
+        }
+
+        // Toggle menu mobile
+        function toggleMobileMenu() {
+            const nav = document.getElementById("nav")
+            const mobileMenu = document.getElementById("mobile-menu")
+
+            if (nav && mobileMenu) {
+                nav.classList.toggle("active")
+                mobileMenu.classList.toggle("active")
+            }
+        }
+
+        // Lidar com formulário de contato
+        function handleContactSubmit(e) {
+            e.preventDefault()
+
+            const nome = document.getElementById("nome").value
+            const email = document.getElementById("email").value
+            const mensagem = document.getElementById("mensagem").value
+
+            if (!nome || !email || !mensagem) {
+                alert("Por favor, preencha todos os campos!")
+                return
+            }
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+            if (!emailRegex.test(email)) {
+                alert("Por favor, insira um email válido!")
+                return
+            }
+
+            // Simular envio
+            alert(`Obrigado, ${nome}! Sua mensagem foi enviada com sucesso. Entraremos em contato em breve.`)
+            e.target.reset()
+        }
+
+        // Carregar carrinho do localStorage
+        function loadCart() {
+            const savedCart = localStorage.getItem('restaurantCart')
+            if (savedCart) {
+                cart = JSON.parse(savedCart)
+            }
+            updateCartUI()
+        }
+
+        // Salvar carrinho no localStorage
+        function saveCart() {
+            localStorage.setItem('restaurantCart', JSON.stringify(cart))
+            updateCartUI()
+        }
+
+        // Adicionar item ao carrinho
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId)
+            if (!product) return
+
+            const existingItem = cart.find(item => item.id === productId)
+            if (existingItem) {
+                existingItem.quantity += 1
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    image: product.image,
+                    quantity: 1
+                })
+            }
+            
+            saveCart()
+            showAddToCartAnimation()
+        }
+
+        // Remover item do carrinho
+        function removeFromCart(productId) {
+            const existingItem = cart.find(item => item.id === productId)
+            if (existingItem) {
+                if (existingItem.quantity > 1) {
+                    existingItem.quantity -= 1
+                } else {
+                    cart = cart.filter(item => item.id !== productId)
+                }
+                saveCart()
+            }
+        }
+
+        // Remover item completamente do carrinho
+        function removeItemFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId)
+            saveCart()
+        }
+
+        // Atualizar UI do carrinho
+        function updateCartUI() {
+            const cartCount = document.getElementById('cartCount')
+            const cartContent = document.getElementById('cartContent')
+            const cartFooter = document.getElementById('cartFooter')
+            const cartTotal = document.getElementById('cartTotal')
+
+            // Atualizar contador
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0)
+            cartCount.textContent = totalItems
+
+            // Atualizar conteúdo do carrinho
+            if (cart.length === 0) {
+                cartContent.innerHTML = `
+                    <div class="cart-empty">
+                        <i class="fas fa-shopping-cart"></i>
+                        <p>Seu carrinho está vazio</p>
+                        <small>Adicione alguns pratos deliciosos!</small>
+                    </div>
+                `
+                cartFooter.style.display = 'none'
+            } else {
+                cartContent.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <img src="${item.image}" alt="${item.name}" onerror="this.src='https://via.placeholder.com/60x60'">
+                        <div class="cart-item-info">
+                            <h4>${item.name}</h4>
+                            <p class="cart-item-price">R$ ${item.price.toFixed(2).replace('.', ',')}</p>
+                        </div>
+                        <div class="cart-item-controls">
+                            <button onclick="removeFromCart('${item.id}')" class="quantity-btn">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                            <span class="quantity">${item.quantity}</span>
+                            <button onclick="addToCart('${item.id}')" class="quantity-btn">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                        <button onclick="removeItemFromCart('${item.id}')" class="remove-item">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `).join('')
+
+                // Calcular total
+                const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0)
+                cartTotal.textContent = total.toFixed(2).replace('.', ',')
+                cartFooter.style.display = 'block'
+            }
+        }
+
+        // Toggle carrinho
+        function toggleCart() {
+            const cartSidebar = document.getElementById('cartSidebar')
+            const cartOverlay = document.getElementById('cartOverlay')
+            
+            cartSidebar.classList.toggle('active')
+            cartOverlay.classList.toggle('active')
+        }
+
+        // Animação de adicionar ao carrinho
+        function showAddToCartAnimation() {
+            const cartBtn = document.getElementById('cartBtn')
+            cartBtn.classList.add('bounce')
+            setTimeout(() => {
+                cartBtn.classList.remove('bounce')
+            }, 600)
+        }
+
+        // Abrir checkout
+        function openCheckout() {
+            if (cart.length === 0) return
+
+            const checkoutItems = document.getElementById('checkoutItems')
+            const checkoutTotal = document.getElementById('checkoutTotal')
+
+            // Mostrar itens do pedido
+            checkoutItems.innerHTML = cart.map(item => `
+                <div class="checkout-item">
+                    <span>${item.quantity}x ${item.name}</span>
+                    <span>R$ ${(item.price * item.quantity).toFixed(2).replace('.', ',')}</span>
+                </div>
+            `).join('')
+
+            // Mostrar total
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0)
+            checkoutTotal.textContent = total.toFixed(2).replace('.', ',')
+
+            // Abrir modal
+            document.getElementById('checkoutModal').classList.add('active')
+            toggleCart() // Fechar carrinho
+        }
+
+        // Fechar checkout
+        function closeCheckout() {
+            document.getElementById('checkoutModal').classList.remove('active')
+        }
+
+        // Lidar com envio do checkout
+        function handleCheckoutSubmit(e) {
+            e.preventDefault()
+
+            const customerName = document.getElementById('customerName').value
+            const customerWhatsapp = document.getElementById('customerWhatsapp').value
+            const customerAddress = document.getElementById('customerAddress').value
+
+            if (!customerName || !customerWhatsapp || !customerAddress) {
+                alert('Por favor, preencha todos os campos!')
+                return
+            }
+
+            // Criar pedido
+            const order = {
+                id: Date.now().toString(),
+                customer: {
+                    name: customerName,
+                    whatsapp: customerWhatsapp,
+                    address: customerAddress
+                },
+                items: [...cart],
+                total: cart.reduce((sum, item) => sum + (item.price * item.quantity), 0),
+                status: 'pending',
+                createdAt: new Date().toISOString()
+            }
+
+            // Salvar pedido
+            const orders = JSON.parse(localStorage.getItem('restaurantOrders') || '[]')
+            orders.unshift(order)
+            localStorage.setItem('restaurantOrders', JSON.stringify(orders))
+
+            // Limpar carrinho
+            cart = []
+            saveCart()
+
+            // Fechar modal
+            closeCheckout()
+
+            // Mostrar confirmação
+            alert(`Pedido enviado com sucesso!\n\nOlá ${customerName}, seu pedido foi recebido e será preparado em breve.\n\nTotal: R$ ${order.total.toFixed(2).replace('.', ',')}\n\nEntraremos em contato pelo WhatsApp: ${customerWhatsapp}`)
+        }
+
+        // Renderizar produtos no menu
+        function renderMenuProducts() {
+            const menuGrid = document.getElementById("menuGrid")
+            if (!menuGrid) return
+
+            console.log("Renderizando produtos no cliente:", products.length)
+
+            menuGrid.innerHTML = ""
+
+            if (products.length === 0) {
+                menuGrid.innerHTML = `
+                    <div class="menu-empty" style="grid-column: 1/-1; text-align: center; padding: 3rem; color: #666;">
+                        <i class="fas fa-utensils" style="font-size: 3rem; margin-bottom: 1rem; color: #d1d5db;"></i>
+                        <h3 style="margin-bottom: 0.5rem;">Cardápio em atualização</h3>
+                        <p>Em breve novos pratos estarão disponíveis!</p>
+                    </div>
+                `
+                return
+            }
+
+            products.forEach((product, index) => {
+                const menuCard = document.createElement("div")
+                menuCard.className = "menu-card"
+                menuCard.style.animationDelay = `${index * 0.1}s`
+                menuCard.innerHTML = `
+                    <div class="menu-image">
+                        <img src="${product.image}" alt="${product.name}" 
+                             onerror="this.src='https://via.placeholder.com/300x200?text=Imagem+Indisponível'"
+                             loading="lazy">
+                        <div class="menu-actions">
+                            <button onclick="addToCart('${product.id}')" class="add-to-cart-btn" title="Adicionar ao carrinho">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="menu-content">
+                        <h3 class="menu-title">${product.name}</h3>
+                        <p class="menu-description">${product.description}</p>
+                        <p class="menu-price">R$ ${product.price.toFixed(2).replace(".", ",")}</p>
+                    </div>
+                `
+                menuGrid.appendChild(menuCard)
+            })
+        }
+
+        // Carregar produtos do localStorage
+        function loadProductsFromLocalStorage() {
+            console.log("Carregando produtos do localStorage...")
+            
+            const savedProducts = localStorage.getItem("restaurantProducts")
+            if (savedProducts) {
+                try {
+                    const allProducts = JSON.parse(savedProducts)
+                    products = allProducts.filter((p) => p.status === "active")
+                    console.log("Produtos ativos carregados:", products.length)
+                } catch (error) {
+                    console.error("Erro ao carregar produtos:", error)
+                    products = []
+                }
+            } else {
+                console.log("Nenhum produto encontrado no localStorage")
+                products = []
+            }
+            
+            renderMenuProducts()
+        }
+
+        // Escutar mudanças no localStorage
+        window.addEventListener('storage', function(e) {
+            if (e.key === 'productsUpdated' || e.key === 'restaurantProducts') {
+                console.log("Produtos atualizados detectados, recarregando...")
+                loadProductsFromLocalStorage()
+            }
+        })
+
+        // Verificar mudanças periodicamente
+        let lastProductsCheck = localStorage.getItem('productsUpdated') || '0'
+        
+        function checkForProductUpdates() {
+            const currentCheck = localStorage.getItem('productsUpdated') || '0'
+            if (currentCheck !== lastProductsCheck) {
+                console.log("Mudança detectada via polling, recarregando produtos...")
+                lastProductsCheck = currentCheck
+                loadProductsFromLocalStorage()
+            }
+        }
+
+        // Verificar a cada 2 segundos
+        setInterval(checkForProductUpdates, 2000)
+
+        // Inicialização
+        document.addEventListener("DOMContentLoaded", async () => {
+            console.log("Página carregada!")
+            
+            // Carregar produtos e carrinho
+            loadProductsFromLocalStorage()
+            loadCart()
+            
+            // Tentar carregar do Firebase primeiro
+            try {
+                if (window.firebaseManager) {
+                    console.log("Firebase disponível, carregando produtos...")
+                    const firebaseProducts = await window.firebaseManager.getActiveProducts()
+                    if (firebaseProducts.length > 0) {
+                        products = firebaseProducts
+                        renderMenuProducts()
+                    }
+                } else {
+                    console.log("Firebase não disponível, usando localStorage...")
+                }
+            } catch (error) {
+                console.error("Erro ao carregar produtos do Firebase:", error)
+            }
+
+            // Efeito de scroll no header
+            window.addEventListener("scroll", () => {
+                const header = document.getElementById("header")
+                if (header) {
+                    if (window.scrollY > 100) {
+                        header.style.backgroundColor = "rgba(153, 27, 27, 0.95)"
+                        header.style.backdropFilter = "blur(10px)"
+                    } else {
+                        header.style.backgroundColor = "#991b1b"
+                        header.style.backdropFilter = "none"
+                    }
+                }
+            })
+
+            // Fechar modal clicando fora
+            document.querySelectorAll(".modal").forEach((modal) => {
+                modal.addEventListener("click", (e) => {
+                    if (e.target === modal) {
+                        modal.classList.remove("active")
+                    }
+                })
+            })
+        })
+
+        // Service Worker para cache (opcional)
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then((registration) => {
+                        console.log('SW registered: ', registration)
+                    })
+                    .catch((registrationError) => {
+                        console.log('SW registration failed: ', registrationError)
+                    })
+            })
+        }
+    </script>
+    
+    <!-- Firebase Scripts (carregados depois) -->
+    <script src="firebase-config.js" type="module"></script>
+    <script src="script-firebase.js" type="module"></script>
+</body>
+</html>
